@@ -24,7 +24,6 @@ import shap
 # ── Page config ────────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Customer Risk Analytics",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -199,8 +198,8 @@ def train_models():
 
 # ── Sidebar ─────────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("## ⚙️ Controls")
-    module = st.radio("Select Module", ["🏠 Overview", "📉 Churn Prediction", "💳 Credit Risk", "🎯 Unified Segments"])
+    st.markdown("##  Controls")
+    module = st.radio("Select Module", [" Overview", " Churn Prediction", " Credit Risk", " Unified Segments"])
     st.markdown("---")
     st.markdown("**Dataset Size**")
     n_samples = st.slider("# Samples", 1000, 5000, 5000, step=500)
@@ -219,15 +218,15 @@ with st.spinner("Training models..."):
 # ═══════════════════════════════════════════════════════════════════════════════
 # OVERVIEW
 # ═══════════════════════════════════════════════════════════════════════════════
-if module == "🏠 Overview":
-    st.title("📊 Customer Risk & Retention Analytics Platform")
+if module == " Overview":
+    st.title(" Customer Risk & Retention Analytics Platform")
     st.markdown("> *Combining churn prediction and credit risk scoring for unified customer intelligence.*")
 
     st.info(
         "**Data Source:** Synthetic datasets generated programmatically — 5,000 telecom customers (26% churn) "
         "+ 5,000 loan applicants (18% default). Feature correlations mimic real-world patterns. "
         "Models train fresh on load (~30s). In production, swap `generate_*_data()` with real CRM/loan data.",
-        icon="ℹ️"
+    
     )
     st.markdown("---")
 
@@ -236,10 +235,10 @@ if module == "🏠 Overview":
     best_credit_auc = max(v['auc'] for v in res_credit.values())
     best_gini       = max(v['gini'] for v in res_credit.values())
 
-    col1.metric("🏆 Best Churn AUC",  f"{best_churn_auc:.3f}",  "+12% vs baseline")
-    col2.metric("🏆 Best Credit AUC", f"{best_credit_auc:.3f}", "+9% vs baseline")
-    col3.metric("📐 Best Gini",        f"{best_gini:.3f}",       "Industry standard ≥ 0.5")
-    col4.metric("📦 Total Features",   "25+", "After engineering")
+    col1.metric(" Best Churn AUC",  f"{best_churn_auc:.3f}",  "+12% vs baseline")
+    col2.metric(" Best Credit AUC", f"{best_credit_auc:.3f}", "+9% vs baseline")
+    col3.metric(" Best Gini",        f"{best_gini:.3f}",       "Industry standard ≥ 0.5")
+    col4.metric(" Total Features",   "25+", "After engineering")
 
     st.markdown("---")
     st.markdown("### Pipeline Architecture")
@@ -284,8 +283,8 @@ if module == "🏠 Overview":
 # ═══════════════════════════════════════════════════════════════════════════════
 # CHURN MODULE
 # ═══════════════════════════════════════════════════════════════════════════════
-elif module == "📉 Churn Prediction":
-    st.title("📉 Customer Churn Prediction")
+elif module == " Churn Prediction":
+    st.title(" Customer Churn Prediction")
     st.markdown("Identify at-risk customers before they leave using gradient boosting + SHAP explainability.")
 
     res = res_churn[selected_model]
@@ -298,7 +297,7 @@ elif module == "📉 Churn Prediction":
     col3.metric("Precision@Threshold", f"{(pred[yte==1].sum()/pred.sum()):.2%}" if pred.sum()>0 else "—")
 
     st.markdown("---")
-    tab1, tab2, tab3 = st.tabs(["📈 ROC & PR Curves", "🔍 SHAP Explainability", "📊 Score Distribution"])
+    tab1, tab2, tab3 = st.tabs([" ROC & PR Curves", " SHAP Explainability", " Score Distribution"])
 
     with tab1:
         fig, axes = plt.subplots(1, 2, figsize=(13, 5))
@@ -351,8 +350,8 @@ elif module == "📉 Churn Prediction":
 # ═══════════════════════════════════════════════════════════════════════════════
 # CREDIT RISK MODULE
 # ═══════════════════════════════════════════════════════════════════════════════
-elif module == "💳 Credit Risk":
-    st.title("💳 Credit Risk Scoring")
+elif module == " Credit Risk":
+    st.title(" Credit Risk Scoring")
     st.markdown("Build credit scorecards and estimate default probability for loan applicants.")
 
     res = res_credit[selected_model]
@@ -367,7 +366,7 @@ elif module == "💳 Credit Risk":
     col4.metric("Avg Score",    f"{int(scores.mean())}")
 
     st.markdown("---")
-    tab1, tab2, tab3 = st.tabs(["📈 Model Performance", "🏦 Credit Scorecard", "🔍 SHAP Analysis"])
+    tab1, tab2, tab3 = st.tabs([" Model Performance", " Credit Scorecard", " SHAP Analysis"])
 
     with tab1:
         fig, axes = plt.subplots(1, 3, figsize=(16, 5))
@@ -431,8 +430,8 @@ elif module == "💳 Credit Risk":
 # ═══════════════════════════════════════════════════════════════════════════════
 # UNIFIED SEGMENTS
 # ═══════════════════════════════════════════════════════════════════════════════
-elif module == "🎯 Unified Segments":
-    st.title("🎯 Unified Customer Risk Segmentation")
+elif module == " Unified Segments":
+    st.title(" Unified Customer Risk Segmentation")
     st.markdown("Combining churn probability and credit health for targeted business strategy.")
 
     rng = np.random.default_rng(42)
@@ -486,7 +485,7 @@ elif module == "🎯 Unified Segments":
     st.pyplot(fig)
 
     st.markdown("---")
-    st.markdown("### 📋 Business Action Plan")
+    st.markdown("###  Business Action Plan")
     action_data = {
         'Segment':         list(seg_colors.keys()),
         'Risk Profile':    ['High churn + Low credit', 'High churn + Good credit', 'Low churn + Low credit', 'Low churn + Good credit'],
